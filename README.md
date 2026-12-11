@@ -1,10 +1,33 @@
-# Ward
+<h1 align="center">🛡️ Ward</h1>
 
-Server-side anti-cheat for Roblox, written in Luau.
+<p align="center">
+  <b>Server-side anti-cheat for Roblox. Locks down your remotes, catches speed, fly, noclip and teleport exploits, and stays quiet when players are just lagging.</b>
+</p>
 
-Ward doesn't try to detect executors on the client. Anything running on the client can be removed or faked by the exploiter, so every check here runs on the server and only looks at what the server can actually see: replicated character positions and the arguments sent through remotes.
+<p align="center">
+  <b>English</b> · <a href="README.fr.md">Français</a>
+</p>
 
-What it does:
+<p align="center">
+  <a href="https://github.com/Nzsqh/Ward/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Nzsqh/Ward/actions/workflows/ci.yml/badge.svg"></a>
+  <img alt="language: Luau" src="https://img.shields.io/badge/language-Luau-00a2ff?logo=lua&logoColor=white">
+  <img alt="Roblox" src="https://img.shields.io/badge/Roblox-server--side-e2231a?logo=roblox&logoColor=white">
+  <img alt="sync: Rojo 7" src="https://img.shields.io/badge/sync-Rojo%207-c0392b">
+  <a href="LICENSE"><img alt="license: MIT" src="https://img.shields.io/badge/license-MIT-c2185b"></a>
+  <img alt="status: alpha" src="https://img.shields.io/badge/status-alpha-e3a33b">
+</p>
+
+```text
+[Ward] Player1 (123456) flagged for teleport: moved 152.3 studs, allowed 25.0 (score 8)
+[Ward] Player1 (123456) flagged for remote: Buy: argument 1: unexpected value "Admin" (score 18)
+[Ward] Player2 (654321) flagged for fly: 14.2 studs above a normal jump (score 4)
+```
+
+## Why server-side
+
+Ward doesn't try to detect executors on the client. Anything running on the client can be removed or faked by the exploiter, so every check runs on the server and only looks at what the server can actually see: replicated character positions and the arguments sent through remotes.
+
+## Features
 
 - **Remote protection**: type and range checks on every argument, rate limits, and decoy remotes that only exploit tools ever fire.
 - **Movement checks**: speed, teleport, fly (including hover and air jumps) and noclip, with a setback to the last valid position.
@@ -205,6 +228,10 @@ stylua src tests example
 selene src example
 ```
 
+## Contributing
+
+Bug reports and pull requests are welcome, especially false positives with a way to reproduce them. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## License
 
-MIT
+[MIT](LICENSE)
