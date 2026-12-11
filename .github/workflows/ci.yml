@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Luau
+        run: |
+          mkdir -p "$HOME/bin"
+          curl -sSL -o luau.zip https://github.com/luau-lang/luau/releases/latest/download/luau-ubuntu.zip
+          unzip -q luau.zip -d "$HOME/bin"
+          echo "$HOME/bin" >> "$GITHUB_PATH"
+
+      - name: Run tests
+        run: luau tests/run.luau
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install StyLua and Selene
+        run: |
+          mkdir -p "$HOME/bin"
+          curl -sSL -o stylua.zip https://github.com/JohnnyMorganz/StyLua/releases/download/v2.0.2/stylua-linux-x86_64.zip
+          curl -sSL -o selene.zip https://github.com/Kampfkarren/selene/releases/download/0.28.0/selene-0.28.0-linux.zip
+          unzip -q stylua.zip -d "$HOME/bin"
+          unzip -q selene.zip -d "$HOME/bin"
+          chmod +x "$HOME/bin/stylua" "$HOME/bin/selene"
+          echo "$HOME/bin" >> "$GITHUB_PATH"
+
+      - name: StyLua
+        run: stylua --check src tests example
+
+      - name: Selene
+        run: selene src example
